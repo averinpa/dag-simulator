@@ -1,0 +1,241 @@
+{
+  "build": "cpu_py_3",
+  "build_number": 3,
+  "channel": "https://conda.anaconda.org/conda-forge/osx-arm64",
+  "constrains": [
+    "dask >=2.0.0",
+    "pyarrow >=6.0.1",
+    "scikit-learn >=0.24.2",
+    "pandas >=0.24.0",
+    "cffi >=1.15.1"
+  ],
+  "depends": [
+    "scipy",
+    "python >=3.9",
+    "numpy >=1.17.0",
+    "liblightgbm >=4.6.0,<4.6.1.0a0"
+  ],
+  "extracted_package_dir": "/Users/pavelaverin/miniconda3/pkgs/lightgbm-4.6.0-cpu_py_3",
+  "files": [
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/INSTALLER",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/METADATA",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/RECORD",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/REQUESTED",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/WHEEL",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/direct_url.json",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/licenses/LICENSE",
+    "lib/python3.13/site-packages/lightgbm-4.6.0.dist-info/top_level.txt",
+    "lib/python3.13/site-packages/lightgbm/VERSION.txt",
+    "lib/python3.13/site-packages/lightgbm/__init__.py",
+    "lib/python3.13/site-packages/lightgbm/basic.py",
+    "lib/python3.13/site-packages/lightgbm/callback.py",
+    "lib/python3.13/site-packages/lightgbm/compat.py",
+    "lib/python3.13/site-packages/lightgbm/dask.py",
+    "lib/python3.13/site-packages/lightgbm/engine.py",
+    "lib/python3.13/site-packages/lightgbm/libpath.py",
+    "lib/python3.13/site-packages/lightgbm/plotting.py",
+    "lib/python3.13/site-packages/lightgbm/py.typed",
+    "lib/python3.13/site-packages/lightgbm/sklearn.py",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/__init__.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/basic.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/callback.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/compat.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/dask.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/engine.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/libpath.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/plotting.cpython-313.pyc",
+    "lib/python3.13/site-packages/lightgbm/__pycache__/sklearn.cpython-313.pyc"
+  ],
+  "fn": "lightgbm-4.6.0-cpu_py_3.conda",
+  "license": "MIT",
+  "link": {
+    "source": "/Users/pavelaverin/miniconda3/pkgs/lightgbm-4.6.0-cpu_py_3",
+    "type": 1
+  },
+  "md5": "840c838875d01e01a36991de6d581963",
+  "name": "lightgbm",
+  "noarch": "python",
+  "package_tarball_full_path": "/Users/pavelaverin/miniconda3/pkgs/lightgbm-4.6.0-cpu_py_3",
+  "package_type": "noarch_python",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/INSTALLER",
+        "path_type": "hardlink",
+        "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+        "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+        "size_in_bytes": 5
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/METADATA",
+        "path_type": "hardlink",
+        "sha256": "e1111b1d7248d086c3c9bc12a9828d87d59ebbf266ee9da2f4418d0bbd3fccd9",
+        "sha256_in_prefix": "e1111b1d7248d086c3c9bc12a9828d87d59ebbf266ee9da2f4418d0bbd3fccd9",
+        "size_in_bytes": 18308
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/RECORD",
+        "path_type": "hardlink",
+        "sha256": "0cf334c63b88c6d9b3ffc96624355be21d49938e34be1a9f018ff6e95b485a91",
+        "sha256_in_prefix": "0cf334c63b88c6d9b3ffc96624355be21d49938e34be1a9f018ff6e95b485a91",
+        "size_in_bytes": 1868
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/REQUESTED",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/WHEEL",
+        "path_type": "hardlink",
+        "sha256": "ff309ddcdd65ebd02bc724dbf2bcc4a0ff53a5b61792a44548d383e4ebb19d3b",
+        "sha256_in_prefix": "ff309ddcdd65ebd02bc724dbf2bcc4a0ff53a5b61792a44548d383e4ebb19d3b",
+        "size_in_bytes": 91
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/direct_url.json",
+        "path_type": "hardlink",
+        "sha256": "1cdfe74ab1dc10d7973385c7fd42a98628378cc2af138b33193632c10d9202d5",
+        "sha256_in_prefix": "1cdfe74ab1dc10d7973385c7fd42a98628378cc2af138b33193632c10d9202d5",
+        "size_in_bytes": 72
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/licenses/LICENSE",
+        "path_type": "hardlink",
+        "sha256": "b5cb7ff7859e7d282d98fc43ab081b0dda5dc659dc3385cf65740c759a7e6a6c",
+        "sha256_in_prefix": "b5cb7ff7859e7d282d98fc43ab081b0dda5dc659dc3385cf65740c759a7e6a6c",
+        "size_in_bytes": 1083
+      },
+      {
+        "_path": "site-packages/lightgbm-4.6.0.dist-info/top_level.txt",
+        "path_type": "hardlink",
+        "sha256": "c6bd0cbb4df435111f1af6a49aef19c2a2d95c5d4f91142c9aa238bf95086895",
+        "sha256_in_prefix": "c6bd0cbb4df435111f1af6a49aef19c2a2d95c5d4f91142c9aa238bf95086895",
+        "size_in_bytes": 52
+      },
+      {
+        "_path": "site-packages/lightgbm/VERSION.txt",
+        "path_type": "hardlink",
+        "sha256": "656cd3a27fe3b73475a1fc9becaf4a4d06d25b482904d8dab14429787a23657d",
+        "sha256_in_prefix": "656cd3a27fe3b73475a1fc9becaf4a4d06d25b482904d8dab14429787a23657d",
+        "size_in_bytes": 6
+      },
+      {
+        "_path": "site-packages/lightgbm/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "c7c0f7b3d82778b4b88337ad921bfa91d92f68a362e223e3b4877759a40d8c0c",
+        "sha256_in_prefix": "c7c0f7b3d82778b4b88337ad921bfa91d92f68a362e223e3b4877759a40d8c0c",
+        "size_in_bytes": 1567
+      },
+      {
+        "_path": "site-packages/lightgbm/basic.py",
+        "path_type": "hardlink",
+        "sha256": "b8ccce4724edd38ff32a947b628a8718d314f5f5811be9c078b13b3d82d260bd",
+        "sha256_in_prefix": "b8ccce4724edd38ff32a947b628a8718d314f5f5811be9c078b13b3d82d260bd",
+        "size_in_bytes": 204937
+      },
+      {
+        "_path": "site-packages/lightgbm/callback.py",
+        "path_type": "hardlink",
+        "sha256": "63b8ebfd530fd258200e811e09229666945ca1795987616602c44b603cbba463",
+        "sha256_in_prefix": "63b8ebfd530fd258200e811e09229666945ca1795987616602c44b603cbba463",
+        "size_in_bytes": 20354
+      },
+      {
+        "_path": "site-packages/lightgbm/compat.py",
+        "path_type": "hardlink",
+        "sha256": "4b3dfeb7d4f1d254acbb217b7a010b3240936cea015d4554340b76429176ed12",
+        "sha256_in_prefix": "4b3dfeb7d4f1d254acbb217b7a010b3240936cea015d4554340b76429176ed12",
+        "size_in_bytes": 11963
+      },
+      {
+        "_path": "site-packages/lightgbm/dask.py",
+        "path_type": "hardlink",
+        "sha256": "69aa081a0ba8014dc53291722d383c3d6ecce305a2b2f2ee8aa77edd1864589b",
+        "sha256_in_prefix": "69aa081a0ba8014dc53291722d383c3d6ecce305a2b2f2ee8aa77edd1864589b",
+        "size_in_bytes": 67016
+      },
+      {
+        "_path": "site-packages/lightgbm/engine.py",
+        "path_type": "hardlink",
+        "sha256": "c5010abf6bef08f407b64d4b1585bd18875213d594a7f068d9ddfc8bf3b47753",
+        "sha256_in_prefix": "c5010abf6bef08f407b64d4b1585bd18875213d594a7f068d9ddfc8bf3b47753",
+        "size_in_bytes": 35494
+      },
+      {
+        "_path": "site-packages/lightgbm/libpath.py",
+        "path_type": "hardlink",
+        "sha256": "44595a0047bccf919cad4584c79839bf4f2c9b3b98e93004c531866de0b46bf9",
+        "sha256_in_prefix": "44595a0047bccf919cad4584c79839bf4f2c9b3b98e93004c531866de0b46bf9",
+        "size_in_bytes": 1391
+      },
+      {
+        "_path": "site-packages/lightgbm/plotting.py",
+        "path_type": "hardlink",
+        "sha256": "c69f2e312cf1c3367e98166b6407546b85c2f77f581e1fd4ad82bbd92566db4c",
+        "sha256_in_prefix": "c69f2e312cf1c3367e98166b6407546b85c2f77f581e1fd4ad82bbd92566db4c",
+        "size_in_bytes": 32561
+      },
+      {
+        "_path": "site-packages/lightgbm/py.typed",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0
+      },
+      {
+        "_path": "site-packages/lightgbm/sklearn.py",
+        "path_type": "hardlink",
+        "sha256": "9a7dc662c18746b943423ca63768597930e02ed91eeba8a63ef35f16270d6e9f",
+        "sha256_in_prefix": "9a7dc662c18746b943423ca63768597930e02ed91eeba8a63ef35f16270d6e9f",
+        "size_in_bytes": 80000
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/__init__.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/basic.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/callback.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/compat.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/dask.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/engine.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/libpath.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/plotting.cpython-313.pyc",
+        "path_type": "pyc_file"
+      },
+      {
+        "_path": "lib/python3.13/site-packages/lightgbm/__pycache__/sklearn.cpython-313.pyc",
+        "path_type": "pyc_file"
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "lightgbm",
+  "sha256": "cd6aac3d6593b2820bb07d50f34f50b4fa8204b64f2c6f6d0e29862b7e5cef93",
+  "size": 87318,
+  "subdir": "noarch",
+  "timestamp": 1753281099000,
+  "url": "https://conda.anaconda.org/conda-forge/noarch/lightgbm-4.6.0-cpu_py_3.conda",
+  "version": "4.6.0"
+}

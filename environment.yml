@@ -1,0 +1,21 @@
+name: sim-env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python
+  - numpy
+  - pandas
+  - networkx
+  - plotly
+  - scipy
+  - jupyterlab
+  - ipykernel
+  - lightgbm
+  - causal-learn
+  - pip
+  - tqdm
+  - pip:
+    - git+https://github.com/averinpa/citk.git
+    - git+https://github.com/averinpa/bnm.git
+    - dcor 

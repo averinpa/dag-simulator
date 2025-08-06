@@ -1,0 +1,13 @@
+prefix=/Users/pavelaverin/Projects/simulation/envs/sim-env
+exec_prefix=/Users/pavelaverin/Projects/simulation/envs/sim-env
+libdir=/Users/pavelaverin/Projects/simulation/envs/sim-env/lib
+includedir=/Users/pavelaverin/Projects/simulation/envs/sim-env/include
+
+Name: FreeType 2
+URL: https://freetype.org
+Description: A free, high-quality, and portable font engine.
+Version: 26.2.20
+Requires: 
+Libs: -L/Users/pavelaverin/Projects/simulation/envs/sim-env/lib -lfreetype
+Libs.private: 
+Cflags: -I${includedir}/freetype2

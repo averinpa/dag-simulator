@@ -1,0 +1,180 @@
+{
+  "build": "he42f4ea_4",
+  "build_number": 4,
+  "channel": "https://conda.anaconda.org/conda-forge/osx-arm64",
+  "constrains": [],
+  "depends": [
+    "libcxx >=15.0.7",
+    "libglib >=2.76.3,<3.0a0"
+  ],
+  "extracted_package_dir": "/Users/pavelaverin/miniconda3/pkgs/gts-0.7.6-he42f4ea_4",
+  "files": [
+    "bin/delaunay",
+    "bin/gts-config",
+    "bin/gts2dxf",
+    "bin/gts2oogl",
+    "bin/gts2stl",
+    "bin/gtscheck",
+    "bin/gtscompare",
+    "bin/gtstemplate",
+    "bin/stl2gts",
+    "bin/transform",
+    "include/gts.h",
+    "include/gtsconfig.h",
+    "lib/libgts-0.7.5.0.1.dylib",
+    "lib/libgts-0.7.5.dylib",
+    "lib/libgts.a",
+    "lib/libgts.dylib",
+    "lib/pkgconfig/gts.pc",
+    "share/aclocal/gts.m4"
+  ],
+  "fn": "gts-0.7.6-he42f4ea_4.conda",
+  "license": "LGPL-2.0-or-later",
+  "link": {
+    "source": "/Users/pavelaverin/miniconda3/pkgs/gts-0.7.6-he42f4ea_4",
+    "type": 1
+  },
+  "md5": "21b4dd3098f63a74cf2aa9159cbef57d",
+  "name": "gts",
+  "package_tarball_full_path": "/Users/pavelaverin/miniconda3/pkgs/gts-0.7.6-he42f4ea_4",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "bin/delaunay",
+        "path_type": "hardlink",
+        "sha256": "1f289599734551806918191fc66e3151b748be3c05137fe57a64254ebacd101e",
+        "sha256_in_prefix": "1f289599734551806918191fc66e3151b748be3c05137fe57a64254ebacd101e",
+        "size_in_bytes": 55728
+      },
+      {
+        "_path": "bin/gts-config",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/Users/runner/miniforge3/conda-bld/gts_1686545133981/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_place",
+        "sha256": "1b5a2dd9adfe3af06f1f1562346aefe4fe43a1d7eeb2d36d949dd797d242ef74",
+        "sha256_in_prefix": "db99f4315bd934ebe17d970269699dd336149e72c899cc77dc1935f7d8704785",
+        "size_in_bytes": 6433
+      },
+      {
+        "_path": "bin/gts2dxf",
+        "path_type": "hardlink",
+        "sha256": "20990473fd3403fc4381652e31c72663d7c6a331e5d76f0876b573d7c51098a3",
+        "sha256_in_prefix": "20990473fd3403fc4381652e31c72663d7c6a331e5d76f0876b573d7c51098a3",
+        "size_in_bytes": 52352
+      },
+      {
+        "_path": "bin/gts2oogl",
+        "path_type": "hardlink",
+        "sha256": "0a9fc86b111e530fdf11d8fdb8a3e816a3b2c301f4d9caba36c218707c1c536f",
+        "sha256_in_prefix": "0a9fc86b111e530fdf11d8fdb8a3e816a3b2c301f4d9caba36c218707c1c536f",
+        "size_in_bytes": 73280
+      },
+      {
+        "_path": "bin/gts2stl",
+        "path_type": "hardlink",
+        "sha256": "a344e5d383ca20018be2c05249846c28a1a97f1ccf66beabd22015cc4ea1cc66",
+        "sha256_in_prefix": "a344e5d383ca20018be2c05249846c28a1a97f1ccf66beabd22015cc4ea1cc66",
+        "size_in_bytes": 52544
+      },
+      {
+        "_path": "bin/gtscheck",
+        "path_type": "hardlink",
+        "sha256": "9fe83150c02d0546fd460b6fc80eb717e2904f864c849771d11f72ff42c137f0",
+        "sha256_in_prefix": "9fe83150c02d0546fd460b6fc80eb717e2904f864c849771d11f72ff42c137f0",
+        "size_in_bytes": 52416
+      },
+      {
+        "_path": "bin/gtscompare",
+        "path_type": "hardlink",
+        "sha256": "b1b937b0dc8fc2082b620c9cd82a05a329de2e7c6b6da8652f8f058737fe3c81",
+        "sha256_in_prefix": "b1b937b0dc8fc2082b620c9cd82a05a329de2e7c6b6da8652f8f058737fe3c81",
+        "size_in_bytes": 54656
+      },
+      {
+        "_path": "bin/gtstemplate",
+        "path_type": "hardlink",
+        "sha256": "26dd43a18a72792030e024ad38f31278a91871820e1b041a096ac3eeceea60e2",
+        "sha256_in_prefix": "26dd43a18a72792030e024ad38f31278a91871820e1b041a096ac3eeceea60e2",
+        "size_in_bytes": 6110
+      },
+      {
+        "_path": "bin/stl2gts",
+        "path_type": "hardlink",
+        "sha256": "205ca930a0e0f892ca51849146b79cb3c21fdeb6b88d54c92c9acc0b3cb73de0",
+        "sha256_in_prefix": "205ca930a0e0f892ca51849146b79cb3c21fdeb6b88d54c92c9acc0b3cb73de0",
+        "size_in_bytes": 53840
+      },
+      {
+        "_path": "bin/transform",
+        "path_type": "hardlink",
+        "sha256": "49af8d81fca1ec05964bc47dccc7d48281a81a7cc8b6971b8098d3adde19afa6",
+        "sha256_in_prefix": "49af8d81fca1ec05964bc47dccc7d48281a81a7cc8b6971b8098d3adde19afa6",
+        "size_in_bytes": 53024
+      },
+      {
+        "_path": "include/gts.h",
+        "path_type": "hardlink",
+        "sha256": "f55999734b4700797dbd0b6f983434970d07bf562468f5d09c8476aa413324d0",
+        "sha256_in_prefix": "f55999734b4700797dbd0b6f983434970d07bf562468f5d09c8476aa413324d0",
+        "size_in_bytes": 83365
+      },
+      {
+        "_path": "include/gtsconfig.h",
+        "path_type": "hardlink",
+        "sha256": "ae362de7d9bb4628843c381389b990549dd003bcb09309a350cbf0522182d1cf",
+        "sha256_in_prefix": "ae362de7d9bb4628843c381389b990549dd003bcb09309a350cbf0522182d1cf",
+        "size_in_bytes": 234
+      },
+      {
+        "_path": "lib/libgts-0.7.5.0.1.dylib",
+        "path_type": "hardlink",
+        "sha256": "e8dbbc2f865cf8faae9bd583f0f73f15ac41db006a61a596762ed765230a33a9",
+        "sha256_in_prefix": "e8dbbc2f865cf8faae9bd583f0f73f15ac41db006a61a596762ed765230a33a9",
+        "size_in_bytes": 408656
+      },
+      {
+        "_path": "lib/libgts-0.7.5.dylib",
+        "path_type": "softlink",
+        "sha256": "e8dbbc2f865cf8faae9bd583f0f73f15ac41db006a61a596762ed765230a33a9",
+        "size_in_bytes": 408656
+      },
+      {
+        "_path": "lib/libgts.a",
+        "path_type": "hardlink",
+        "sha256": "3546c02e344625a385b86a161534ab4263d3a32cf92d47525745755876c3a701",
+        "sha256_in_prefix": "3546c02e344625a385b86a161534ab4263d3a32cf92d47525745755876c3a701",
+        "size_in_bytes": 634624
+      },
+      {
+        "_path": "lib/libgts.dylib",
+        "path_type": "softlink",
+        "sha256": "e8dbbc2f865cf8faae9bd583f0f73f15ac41db006a61a596762ed765230a33a9",
+        "size_in_bytes": 408656
+      },
+      {
+        "_path": "lib/pkgconfig/gts.pc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/Users/runner/miniforge3/conda-bld/gts_1686545133981/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_place",
+        "sha256": "9b06d6f01175b9db74b4f193272918fb3d95b997c948465c0e3ced31fd14dedf",
+        "sha256_in_prefix": "ee9512027f8ebad92b90ddbb21b70b57b4da6300e1013bfc1e21c93e3c5fd95f",
+        "size_in_bytes": 504
+      },
+      {
+        "_path": "share/aclocal/gts.m4",
+        "path_type": "hardlink",
+        "sha256": "7f1a6667867aa376816e64b218fbb75053d126bca5318388529688b76a78e714",
+        "sha256_in_prefix": "7f1a6667867aa376816e64b218fbb75053d126bca5318388529688b76a78e714",
+        "size_in_bytes": 8064
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "e0f8c7bc1b9ea62ded78ffa848e37771eeaaaf55b3146580513c7266862043ba",
+  "size": 304331,
+  "subdir": "osx-arm64",
+  "timestamp": 1686545503000,
+  "url": "https://conda.anaconda.org/conda-forge/osx-arm64/gts-0.7.6-he42f4ea_4.conda",
+  "version": "0.7.6"
+}

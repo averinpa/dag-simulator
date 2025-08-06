@@ -1,0 +1,10 @@
+prefix=/Users/pavelaverin/Projects/simulation/envs/sim-env
+exec_prefix=/Users/pavelaverin/Projects/simulation/envs/sim-env
+libdir=/Users/pavelaverin/Projects/simulation/envs/sim-env/lib
+includedir=/Users/pavelaverin/Projects/simulation/envs/sim-env/include
+
+Name: libjpeg
+Description: A SIMD-accelerated JPEG codec that provides the libjpeg API
+Version: 3.1.0
+Libs: -L${libdir} -ljpeg
+Cflags: -I${includedir}

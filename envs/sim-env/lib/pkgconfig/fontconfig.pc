@@ -1,0 +1,16 @@
+prefix=/Users/pavelaverin/Projects/simulation/envs/sim-env
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+sysconfdir=/Users/pavelaverin/Projects/simulation/envs/sim-env/etc
+localstatedir=/Users/pavelaverin/Projects/simulation/envs/sim-env/var
+confdir=/Users/pavelaverin/Projects/simulation/envs/sim-env/etc/fonts
+cachedir=/Users/pavelaverin/Projects/simulation/envs/sim-env/var/cache/fontconfig
+
+Name: Fontconfig
+Description: Font configuration and customization library
+Version: 2.15.0
+Requires: freetype2 >=  21.0.15
+Requires.private: expat
+Libs: -L${libdir} -lfontconfig
+Cflags: -I${includedir}

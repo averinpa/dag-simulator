@@ -1,0 +1,80 @@
+{
+  "build": "h1c322ee_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/osx-arm64",
+  "constrains": [],
+  "depends": [],
+  "extracted_package_dir": "/Users/pavelaverin/miniconda3/pkgs/epoxy-1.5.10-h1c322ee_1",
+  "files": [
+    "include/epoxy/common.h",
+    "include/epoxy/gl.h",
+    "include/epoxy/gl_generated.h",
+    "lib/libepoxy.0.dylib",
+    "lib/libepoxy.dylib",
+    "lib/pkgconfig/epoxy.pc"
+  ],
+  "fn": "epoxy-1.5.10-h1c322ee_1.tar.bz2",
+  "license": "MIT",
+  "link": {
+    "source": "/Users/pavelaverin/miniconda3/pkgs/epoxy-1.5.10-h1c322ee_1",
+    "type": 1
+  },
+  "md5": "20dd7359a6052120d52e1e13b4c818b9",
+  "name": "epoxy",
+  "package_tarball_full_path": "/Users/pavelaverin/miniconda3/pkgs/epoxy-1.5.10-h1c322ee_1",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "include/epoxy/common.h",
+        "path_type": "hardlink",
+        "sha256": "6ca081490cf1f40806a2369a017da5e1db309bb7494e286aae61a5b8e5c48ca5",
+        "sha256_in_prefix": "6ca081490cf1f40806a2369a017da5e1db309bb7494e286aae61a5b8e5c48ca5",
+        "size_in_bytes": 1990
+      },
+      {
+        "_path": "include/epoxy/gl.h",
+        "path_type": "hardlink",
+        "sha256": "85e54fa79a3c2142077400df87fdcd33e437d74df92bce4e830239111beedaa0",
+        "sha256_in_prefix": "85e54fa79a3c2142077400df87fdcd33e437d74df92bce4e830239111beedaa0",
+        "size_in_bytes": 3104
+      },
+      {
+        "_path": "include/epoxy/gl_generated.h",
+        "path_type": "hardlink",
+        "sha256": "2ab665aa5599a78d6f5df5858d685cc99600245553097c64be63e5edde9922df",
+        "sha256_in_prefix": "2ab665aa5599a78d6f5df5858d685cc99600245553097c64be63e5edde9922df",
+        "size_in_bytes": 1492422
+      },
+      {
+        "_path": "lib/libepoxy.0.dylib",
+        "path_type": "hardlink",
+        "sha256": "086a7a35cffa866d8f26b7ca14b4eb8e2169621639774fda814db6c46bfcf7cb",
+        "sha256_in_prefix": "086a7a35cffa866d8f26b7ca14b4eb8e2169621639774fda814db6c46bfcf7cb",
+        "size_in_bytes": 1178400
+      },
+      {
+        "_path": "lib/libepoxy.dylib",
+        "path_type": "softlink",
+        "sha256": "086a7a35cffa866d8f26b7ca14b4eb8e2169621639774fda814db6c46bfcf7cb",
+        "size_in_bytes": 1178400
+      },
+      {
+        "_path": "lib/pkgconfig/epoxy.pc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/Users/runner/miniforge3/conda-bld/epoxy_1648505080710/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pla",
+        "sha256": "285ceaf7f66a2e32a86d9c4509e059eccd1b7c1cdf76e6ded9abf6220f190be8",
+        "sha256_in_prefix": "38678d36bb492ddf2ca402e12bdb365d11658087291390cbe0d0e1065a2a8e2a",
+        "size_in_bytes": 493
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "8b93dbebab0fe12ece4767e6a2dc53a6600319ece0b8ba5121715f28c7b0f8d1",
+  "size": 355201,
+  "subdir": "osx-arm64",
+  "timestamp": 1648505273000,
+  "url": "https://conda.anaconda.org/conda-forge/osx-arm64/epoxy-1.5.10-h1c322ee_1.tar.bz2",
+  "version": "1.5.10"
+}

@@ -389,23 +389,113 @@ class CausalDataGenerator:
                 lambda: 'gaussian',
                 node_type='endogenous'
             )
-            if dist != 'gaussian':
-                raise NotImplementedError("Only Gaussian additive noise is implemented.")
-            std = self._get_param(
-                ['node_params', node, 'noise_model', 'std'], 
-                lambda: self.rng_structure.uniform(0.5, 1.5),
-                node_type='endogenous'
-            )
-            noise = self.rng_data.normal(0, std, size=n_samples)
-            return base_value + noise
+            if dist == 'gaussian':
+                std = self._get_param(
+                    ['node_params', node, 'noise_model', 'std'], 
+                    lambda: self.rng_structure.uniform(0.5, 1.5),
+                    node_type='endogenous'
+                )
+                noise = self.rng_data.normal(0, std, size=n_samples)
+                return base_value + noise
+            elif dist == 'student_t':
+                df = self._get_param(
+                    ['node_params', node, 'noise_model', 'df'], 
+                    lambda: self.rng_structure.integers(3, 10),
+                    node_type='endogenous'
+                )
+                scale = self._get_param(
+                    ['node_params', node, 'noise_model', 'scale'], 
+                    lambda: self.rng_structure.uniform(0.5, 1.5),
+                    node_type='endogenous'
+                )
+                noise = self.rng_data.standard_t(df, size=n_samples) * scale
+                return base_value + noise
+            elif dist == 'gamma':
+                shape = self._get_param(
+                    ['node_params', node, 'noise_model', 'shape'], 
+                    lambda: self.rng_structure.uniform(1.0, 5.0),
+                    node_type='endogenous'
+                )
+                scale = self._get_param(
+                    ['node_params', node, 'noise_model', 'scale'], 
+                    lambda: self.rng_structure.uniform(0.5, 2.0),
+                    node_type='endogenous'
+                )
+                # Center to zero-mean to avoid biasing the signal
+                noise = self.rng_data.gamma(shape, scale, size=n_samples) - (shape * scale)
+                return base_value + noise
+            elif dist == 'exponential':
+                scale = self._get_param(
+                    ['node_params', node, 'noise_model', 'scale'], 
+                    lambda: self.rng_structure.uniform(0.5, 2.0),
+                    node_type='endogenous'
+                )
+                # Center to zero-mean
+                noise = self.rng_data.exponential(scale, size=n_samples) - scale
+                return base_value + noise
+            else:
+                raise ValueError(f"Unknown additive noise dist: {dist}")
         elif noise_name == 'multiplicative':
-            std = self._get_param(
-                ['node_params', node, 'noise_model', 'std'], 
-                lambda: self.rng_structure.uniform(0.1, 0.5),
+            dist = self._get_param(
+                ['node_params', node, 'noise_model', 'dist'], 
+                lambda: 'gaussian',
                 node_type='endogenous'
             )
-            noise = self.rng_data.normal(1, std, size=n_samples) # Centered at 1
-            return base_value * noise
+            if dist == 'gaussian':
+                std = self._get_param(
+                    ['node_params', node, 'noise_model', 'std'], 
+                    lambda: self.rng_structure.uniform(0.1, 0.5),
+                    node_type='endogenous'
+                )
+                factor = 1.0 + self.rng_data.normal(0, std, size=n_samples)
+                # Ensure strictly positive factor
+                factor = np.clip(factor, 1e-6, SAFE_OUTPUT_CLIP)
+                return base_value * factor
+            elif dist == 'student_t':
+                df = self._get_param(
+                    ['node_params', node, 'noise_model', 'df'], 
+                    lambda: self.rng_structure.integers(3, 10),
+                    node_type='endogenous'
+                )
+                scale = self._get_param(
+                    ['node_params', node, 'noise_model', 'scale'], 
+                    lambda: self.rng_structure.uniform(0.1, 0.5),
+                    node_type='endogenous'
+                )
+                factor = 1.0 + self.rng_data.standard_t(df, size=n_samples) * scale
+                factor = np.clip(factor, 1e-6, SAFE_OUTPUT_CLIP)
+                return base_value * factor
+            elif dist == 'gamma':
+                shape = self._get_param(
+                    ['node_params', node, 'noise_model', 'shape'], 
+                    lambda: self.rng_structure.uniform(1.0, 5.0),
+                    node_type='endogenous'
+                )
+                scale = self._get_param(
+                    ['node_params', node, 'noise_model', 'scale'], 
+                    lambda: self.rng_structure.uniform(0.5, 2.0),
+                    node_type='endogenous'
+                )
+                # Normalize to mean 1 for a multiplicative factor
+                gamma_sample = self.rng_data.gamma(shape, scale, size=n_samples)
+                mean = shape * scale
+                mean = mean if mean != 0 else 1.0
+                factor = gamma_sample / mean
+                factor = np.clip(factor, 1e-12, SAFE_OUTPUT_CLIP)
+                return base_value * factor
+            elif dist == 'exponential':
+                scale = self._get_param(
+                    ['node_params', node, 'noise_model', 'scale'], 
+                    lambda: self.rng_structure.uniform(0.5, 2.0),
+                    node_type='endogenous'
+                )
+                # Normalize to mean 1
+                exp_sample = self.rng_data.exponential(scale, size=n_samples)
+                factor = exp_sample / scale if scale != 0 else 1.0
+                factor = np.clip(factor, 1e-12, SAFE_OUTPUT_CLIP)
+                return base_value * factor
+            else:
+                raise ValueError(f"Unknown multiplicative noise dist: {dist}")
         elif noise_name == 'heteroskedastic':
             func_str = self._get_param(
                 ['node_params', node, 'noise_model', 'func'], 

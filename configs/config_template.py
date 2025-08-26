@@ -5,7 +5,7 @@ It is a Python file instead of a JSON to allow for comments that explain
 each available option.
 
 To use this template:
-1. Import it into your script or notebook: `from config_template import config`
+1. Import it into your script or notebook: `from configs.config_template import config`
 2. Modify the parameters as needed for your specific experiment.
 """
 
@@ -16,6 +16,13 @@ config = {
     "simulation_params": {
         "n_samples": 1000,
         "seed": 42,
+        # Optional: provide dedicated seeds to fully separate structure/params
+        # sampling from actual data draws (for strict reproducibility).
+        # If omitted, the simulator derives sensible defaults:
+        #   seed_structure = seed
+        #   seed_data = seed + 1
+        "seed_structure": 42,
+        "seed_data": 43,
         # The probability that an unspecified node will be of type 'binary'.
         # For example, 0.4 means a 40% chance of being binary.
         "binary_proportion": 0.4
@@ -50,6 +57,8 @@ config = {
 
             ["Endo_Linear_Additive", "Endo_Binary"]
         ],
+        # Note: If 'edges' is provided and non-empty, the simulator prioritizes
+        # these explicit nodes/edges for reproducibility, regardless of 'type'.
 
         # --- Option B: Simple Fork Structure ---
         # "type": "fork",
@@ -76,6 +85,15 @@ config = {
     # as 'continuous' or 'binary' based on 'binary_proportion' above.
     # --------------------------------------------------------------------------
     "node_params": {
+        # You can also set generalized defaults that apply when a specific node does
+        # not provide the parameter explicitly. For example:
+        # "default_exogenous": { "distribution": { "name": "gaussian", "mean": 0, "std": 1 } },
+        # "default_endogenous": {
+        #     "functional_form": { "name": "linear" },
+        #     "noise_model": { "name": "additive", "dist": "gaussian", "std": 1.0 }
+        # },
+        # Specific node entries below override these defaults.
+
         # --- EXOGENOUS NODES (no parents) ---
         "Exo_Gaussian": {
             "type": "continuous",
@@ -99,8 +117,17 @@ config = {
             },
             "noise_model": {
                 "name": "additive",
-                "dist": "gaussian", # Currently only 'gaussian' is implemented for additive
+                # Supported: 'gaussian' | 'student_t' | 'gamma' | 'exponential'
+                # gaussian: uses 'std'
+                # student_t: uses 'df' and 'scale'
+                # gamma: uses 'shape' and 'scale' (mean-centered inside simulator)
+                # exponential: uses 'scale' (mean-centered inside simulator)
+                "dist": "gaussian",
                 "std": 0.5
+                # Examples:
+                # "dist": "student_t", "df": 5, "scale": 0.8
+                # "dist": "gamma", "shape": 2.0, "scale": 0.8
+                # "dist": "exponential", "scale": 1.0
             }
         },
         "Endo_Poly_Multiplicative": {
@@ -112,7 +139,17 @@ config = {
             },
             "noise_model": {
                 "name": "multiplicative",
-                "std": 0.2 # Multiplies base value by N(1, 0.2)
+                # Supported: 'gaussian' | 'student_t' | 'gamma' | 'exponential'
+                # gaussian: uses 'std' and applies factor = 1 + N(0, std)
+                # student_t: uses 'df' and 'scale' with factor = 1 + t(df)*scale
+                # gamma: uses 'shape' and 'scale' with factor normalized to mean 1
+                # exponential: uses 'scale' with factor normalized to mean 1
+                "dist": "gaussian",
+                "std": 0.2
+                # Examples:
+                # "dist": "student_t", "df": 5, "scale": 0.2
+                # "dist": "gamma", "shape": 2.0, "scale": 0.8
+                # "dist": "exponential", "scale": 1.0
             }
         },
         "Endo_Interaction_Hetero": {
@@ -140,6 +177,8 @@ config = {
                 # is passed through a sigmoid. Additive noise here adds
                 # randomness *before* the sigmoid is applied.
                 "name": "additive",
+                # Supported: 'gaussian' | 'student_t' | 'gamma' | 'exponential'
+                "dist": "gaussian",  # explicitly set; simulator assumes 'gaussian' if omitted
                 "std": 0.1
             }
         }

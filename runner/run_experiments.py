@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-import argparse
 import itertools
 import pandas as pd
 import json
@@ -22,7 +21,7 @@ sys.path.append(project_root)
 from causal_simulator.causal_simulator.causal_sim import CausalDataGenerator
 from runner.experiment_configs import EXPERIMENTS, EFFECT_STRENGTH_CONFIG, DISTRIBUTION_CONFIG, NOISE_CONFIG, TESTS_TO_RUN, NODES_TO_RUN, GRAPH_TYPES_TO_RUN
 
-# Optional imports for building DML models from CLI
+# Optional imports for building DML models
 try:
     import lightgbm as lgb
 except Exception:
@@ -118,6 +117,46 @@ def calculate_all_metrics(true_dag, learned_dag):
 
 
 # --- Core Experiment Logic ---
+
+def build_dml_kwargs_from_params(dml_model: str | None = None,
+                                 dml_model_params: dict | None = None,
+                                 dml_n_perms: int | None = None,
+                                 dml_cv_folds: int | None = None) -> dict:
+    """
+    Build keyword arguments for the DML CI test from high-level parameters.
+
+    Args:
+        dml_model: One of {'lgbm', 'rf', 'ridge'} or None to use defaults.
+        dml_model_params: Dictionary of hyperparameters for the chosen model.
+        dml_n_perms: Optional override for number of permutations.
+        dml_cv_folds: Optional override for number of cross-fitting folds.
+
+    Returns:
+        dict: kwargs to forward into pc(..., **ci_kwargs) when indep_test='dml'.
+    """
+    kwargs_ci = {}
+
+    if dml_model:
+        model_params = dml_model_params or {}
+        if dml_model == 'lgbm':
+            if lgb is None:
+                raise RuntimeError("LightGBM is not installed in the environment.")
+            kwargs_ci['model'] = lgb.LGBMRegressor(**model_params)
+        elif dml_model == 'rf':
+            if RandomForestRegressor is None:
+                raise RuntimeError("scikit-learn is not installed in the environment.")
+            kwargs_ci['model'] = RandomForestRegressor(**model_params)
+        elif dml_model == 'ridge':
+            if Ridge is None:
+                raise RuntimeError("scikit-learn is not installed in the environment.")
+            kwargs_ci['model'] = Ridge(**model_params)
+
+    if dml_n_perms is not None:
+        kwargs_ci['n_perms'] = dml_n_perms
+    if dml_cv_folds is not None:
+        kwargs_ci['cv_folds'] = dml_cv_folds
+
+    return kwargs_ci
 
 def deep_merge(source, destination):
     """
@@ -345,128 +384,77 @@ def run_single_experiment(exp_config, test_name, n_nodes=None, graph_type=None, 
     
     print(f"--- Finished Experiment: {run_identifier} ---")
     print(f"Results saved to {output_path}")
+    return output_path
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description="Run causal discovery benchmarking experiments.")
-    parser.add_argument(
-        '--experiments', 
-        type=int, 
-        nargs='+', 
-        help="The numbers of the experiments to run (1-6). E.g., --experiments 1 3 6. If not provided, all experiments are run."
-    )
-    parser.add_argument(
-        '--graph-mode',
-        type=str,
-        choices=['specific', 'random'],
-        default='specific',
-        help="Choose the graph generation mode: 'specific' for named graphs (e.g., v_structure) or 'random' for random graphs of varying node counts."
-    )
-    parser.add_argument(
-        '--save-datasets',
-        type=str,
-        choices=['none', 'first', 'all'],
-        default='none',
-        help="If set to 'first', save the first successful run's dataset; 'all' saves every run's dataset; default 'none' saves nothing."
-    )
-    parser.add_argument(
-        '--randomize-params',
-        action='store_true',
-        help="If set, randomize endogenous functional forms and noise models by letting the simulator sample them (ignores defaults in configs)."
-    )
-    parser.add_argument(
-        '--runs-per-combo',
-        type=int,
-        default=100,
-        help="Number of runs to execute per parameter combination (default 100)."
-    )
-    # New filters
-    parser.add_argument(
-        '--tests',
-        type=str,
-        nargs='+',
-        help="Limit to these CI tests (e.g., --tests dml). Defaults to TESTS_TO_RUN in experiment_configs.py if not provided."
-    )
-    parser.add_argument(
-        '--nodes',
-        type=int,
-        nargs='+',
-        help="For random graphs, limit to these node counts (e.g., --nodes 4). Defaults to NODES_TO_RUN in experiment_configs.py if not provided."
-    )
-    # DML-specific options
-    parser.add_argument(
-        '--dml-model',
-        type=str,
-        choices=['lgbm', 'rf', 'ridge'],
-        help="Base model for DML residualization (LightGBM, RandomForestRegressor, or Ridge). Defaults to LightGBM if available."
-    )
-    parser.add_argument(
-        '--dml-model-params',
-        type=str,
-        help="JSON string of hyperparameters for the chosen DML model constructor. Example: '{\"n_estimators\": 200}'."
-    )
-    parser.add_argument(
-        '--dml-n-perms',
-        type=int,
-        help="Override number of permutations for DML final test (default 199)."
-    )
-    parser.add_argument(
-        '--dml-cv-folds',
-        type=int,
-        help="Override number of cross-fitting folds for DML residuals (default 5)."
-    )
-    args = parser.parse_args()
+def run_experiments_api(experiments: list[int] | None = None,
+                        graph_mode: str = 'specific',
+                        save_datasets: str = 'none',
+                        randomize_params: bool = False,
+                        runs_per_combo: int = 100,
+                        tests: list[str] | None = None,
+                        nodes: list[int] | None = None,
+                        dml_model: str | None = None,
+                        dml_model_params: dict | str | None = None,
+                        dml_n_perms: int | None = None,
+                        dml_cv_folds: int | None = None) -> list[str]:
+    """
+    Programmatic API to run experiments without using the CLI.
 
-    # Build optional filters
-    tests_to_run = args.tests if args.tests else TESTS_TO_RUN
-    nodes_to_run = args.nodes if args.nodes else NODES_TO_RUN
+    Returns a list of result CSV file paths written to the `results/` directory.
+    """
+    # Resolve filters
+    tests_to_run = tests if tests is not None else TESTS_TO_RUN
+    nodes_to_run = nodes if nodes is not None else NODES_TO_RUN
 
-    # Helper to build DML kwargs based on CLI
-    def build_dml_kwargs():
-        kwargs_ci = {}
-        # Model selection
-        if args.dml_model:
-            model_params = {}
-            if args.dml_model_params:
-                try:
-                    model_params = json.loads(args.dml_model_params)
-                except Exception as e:
-                    print(f"Warning: Failed to parse --dml-model-params JSON: {e}. Using defaults.")
-                    model_params = {}
-            if args.dml_model == 'lgbm':
-                if lgb is None:
-                    raise RuntimeError("LightGBM is not installed in the environment.")
-                kwargs_ci['model'] = lgb.LGBMRegressor(**model_params)
-            elif args.dml_model == 'rf':
-                if RandomForestRegressor is None:
-                    raise RuntimeError("scikit-learn is not installed in the environment.")
-                kwargs_ci['model'] = RandomForestRegressor(**model_params)
-            elif args.dml_model == 'ridge':
-                if Ridge is None:
-                    raise RuntimeError("scikit-learn is not installed in the environment.")
-                kwargs_ci['model'] = Ridge(**model_params)
-        # Other DML hyperparameters
-        if args.dml_n_perms is not None:
-            kwargs_ci['n_perms'] = args.dml_n_perms
-        if args.dml_cv_folds is not None:
-            kwargs_ci['cv_folds'] = args.dml_cv_folds
-        return kwargs_ci
+    # Parse model params if provided as JSON string
+    parsed_model_params = dml_model_params
+    if isinstance(dml_model_params, str):
+        try:
+            parsed_model_params = json.loads(dml_model_params)
+        except Exception as e:
+            print(f"Warning: Failed to parse dml_model_params JSON: {e}. Using defaults.")
+            parsed_model_params = None
 
-    dml_kwargs = build_dml_kwargs()
+    dml_kwargs = build_dml_kwargs_from_params(dml_model, parsed_model_params, dml_n_perms, dml_cv_folds)
 
-    # Main experiment loop
-    for exp_config in ( [EXPERIMENTS[i-1] for i in args.experiments] if args.experiments else EXPERIMENTS ):
-        exp_name = exp_config['name']
-        
-        # Remove special-casing for experiment 6; use graph_mode logic for all experiments
-        if args.graph_mode == 'specific':
+    results_paths: list[str] = []
+
+    # Select experiments
+    selected_experiments = ([EXPERIMENTS[i-1] for i in experiments] if experiments else EXPERIMENTS)
+
+    for exp_config in selected_experiments:
+        if graph_mode == 'specific':
             for graph_type in GRAPH_TYPES_TO_RUN:
                 for test_name in tests_to_run:
                     ci_kwargs = dml_kwargs if test_name == 'dml' else {}
-                    run_single_experiment(exp_config, test_name, graph_type=graph_type, save_datasets_mode=args.save_datasets, randomize_params=args.randomize_params, runs_per_combo=args.runs_per_combo, ci_kwargs=ci_kwargs)
-        elif args.graph_mode == 'random':
-            for n_nodes in nodes_to_run:
+                    path = run_single_experiment(
+                        exp_config,
+                        test_name,
+                        graph_type=graph_type,
+                        save_datasets_mode=save_datasets,
+                        randomize_params=randomize_params,
+                        runs_per_combo=runs_per_combo,
+                        ci_kwargs=ci_kwargs
+                    )
+                    results_paths.append(path)
+        elif graph_mode == 'random':
+            for n in nodes_to_run:
                 for test_name in tests_to_run:
                     ci_kwargs = dml_kwargs if test_name == 'dml' else {}
-                    run_single_experiment(exp_config, test_name, n_nodes=n_nodes, save_datasets_mode=args.save_datasets, randomize_params=args.randomize_params, runs_per_combo=args.runs_per_combo, ci_kwargs=ci_kwargs)
+                    path = run_single_experiment(
+                        exp_config,
+                        test_name,
+                        n_nodes=n,
+                        save_datasets_mode=save_datasets,
+                        randomize_params=randomize_params,
+                        runs_per_combo=runs_per_combo,
+                        ci_kwargs=ci_kwargs
+                    )
+                    results_paths.append(path)
 
-    print("\nAll selected experiments complete.") 
+    print("\nAll selected experiments complete.")
+    return results_paths
+
+if __name__ == '__main__':
+    # Intentionally left blank: CLI entrypoint removed. Use run_experiments_api from Python.
+    pass

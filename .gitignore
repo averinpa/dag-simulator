@@ -70,3 +70,4 @@ plots/
 results/
 runner/
 instruction.md
+test.py

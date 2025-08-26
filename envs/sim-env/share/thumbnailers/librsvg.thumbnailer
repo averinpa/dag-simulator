@@ -1,4 +1,0 @@
-[Thumbnailer Entry]
-TryExec=/Users/pavelaverin/Projects/simulation/envs/sim-env/bin/gdk-pixbuf-thumbnailer
-Exec=/Users/pavelaverin/Projects/simulation/envs/sim-env/bin/gdk-pixbuf-thumbnailer -s %s %u %o
-MimeType=image/svg+xml;image/svg+xml-compressed;
